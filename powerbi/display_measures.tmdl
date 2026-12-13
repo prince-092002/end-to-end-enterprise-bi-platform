@@ -1,0 +1,218 @@
+createOrReplace
+
+	ref table _Measures
+
+		measure 'Latest Year' = ```
+				CALCULATE ( MAX ( dim_date[year] ), ALL ( dim_date ) )
+				```
+			formatString: 0
+			displayFolder: Display
+
+		measure 'Revenue YoY Display' = ```
+				VAR Yoy = [Revenue YoY %]
+				VAR Y = [Latest Year]
+				VAR Cur = CALCULATE ( [Net Revenue], dim_date[year] = Y )
+				VAR Prior = CALCULATE ( [Net Revenue], dim_date[year] = Y - 1 )
+				RETURN
+				    IF ( NOT ISBLANK ( Yoy ) || HASONEVALUE ( dim_date[year] ), Yoy, DIVIDE ( Cur - Prior, Prior ) )
+				```
+			formatString: 0.0%
+			displayFolder: Display
+
+		measure 'Net Revenue Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Net Revenue], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0,,.00" ) & "M" )
+				```
+			displayFolder: Display
+
+		measure 'Gross Units Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Gross Units Sold], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "#,##0" ) )
+				```
+			displayFolder: Display
+
+		measure 'Average Order Value Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Average Order Value], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0.00" ) )
+				```
+			displayFolder: Display
+
+		measure 'Return Rate Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Return Rate %], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+				```
+			displayFolder: Display
+
+		measure 'Gross Margin Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Gross Margin %], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+				```
+			displayFolder: Display
+
+		measure 'Operating Margin Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Operating Margin %], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+				```
+			displayFolder: Display
+
+		measure 'Operating Expense Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Operating Expense], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0,,.00" ) & "M" )
+				```
+			displayFolder: Display
+
+		measure 'Budget Expense Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Budget Expense], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0,,.00" ) & "M" )
+				```
+			displayFolder: Display
+
+		measure 'Expense Variance Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Expense Variance %], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+				```
+			displayFolder: Display
+
+		measure 'Inventory Turns Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Inventory Turns (annualised)], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.00" ) )
+				```
+			displayFolder: Display
+
+		measure 'Days of Inventory Latest' = ```
+				VAR Y = [Latest Year]
+				VAR V = CALCULATE ( [Days of Inventory on Hand], dim_date[year] = Y )
+				RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0" ) )
+				```
+			displayFolder: Display
+
+		measure 'Expense vs Budget Text' = ```
+				IF ( NOT ISBLANK ( [Operating Expense] ), FORMAT ( [Operating Expense], "$#,##0,,.00" ) & "M vs " & FORMAT ( [Budget Expense], "$#,##0,,.00" ) & "M budget" )
+				```
+			displayFolder: Display
+
+		measure 'Budget Status Word' = ```
+				VAR V = [Expense Variance %]
+				RETURN IF ( NOT ISBLANK ( V ), IF ( V > 0, "over budget", IF ( V < 0, "under budget", "on budget" ) ) )
+				```
+			displayFolder: Display
+
+		measure 'Insight Overview' = ```
+				VAR Y = IF ( HASONEVALUE ( dim_date[year] ), MAX ( dim_date[year] ), [Latest Year] )
+				VAR Yoy = [Revenue YoY Display]
+				VAR Mo = [Months in Filter]
+				RETURN
+				    IF (
+				        NOT ISBLANK ( [Net Revenue] ),
+				        "Net revenue reached " & FORMAT ( [Net Revenue], "$#,##0,,.00" ) & "M over " & Mo & IF ( Mo = 1, " month", " months" )
+				            & IF (
+				                ISBLANK ( Yoy ),
+				                " at a " & FORMAT ( [Gross Margin %], "0.0%" ) & " gross margin.",
+				                "; " & Y & IF ( Yoy < 0, " fell ", " grew " ) & FORMAT ( ABS ( Yoy ), "0.0%" ) & " on " & ( Y - 1 )
+				                    & " at a " & FORMAT ( CALCULATE ( [Gross Margin %], dim_date[year] = Y ), "0.0%" ) & " gross margin."
+				            )
+				    )
+				```
+			displayFolder: Display
+
+		measure 'Insight Sales' = ```
+				VAR Ch = TOPN ( 1, FILTER ( VALUES ( dim_channel[channel_name] ), NOT ISBLANK ( [Gross Margin %] ) ), [Gross Margin %], ASC )
+				VAR Sku = TOPN ( 1, FILTER ( VALUES ( dim_product[sku] ), NOT ISBLANK ( [Return Rate %] ) ), [Return Rate %], DESC )
+				VAR ChName = MAXX ( Ch, dim_channel[channel_name] )
+				VAR SkuName = MAXX ( Sku, dim_product[sku] )
+				VAR ChMargin = FORMAT ( CALCULATE ( [Gross Margin %], dim_channel[channel_name] = ChName ), "0.0%" )
+				VAR SkuText = SkuName & " returns " & FORMAT ( CALCULATE ( [Return Rate %], dim_product[sku] = SkuName ), "0.0%" ) & "."
+				RETURN
+				    IF (
+				        NOT ISBLANK ( ChName ),
+				        IF (
+				            COUNTROWS ( VALUES ( dim_channel[channel_name] ) ) = 1,
+				            ChName & " margin is " & ChMargin & "; " & SkuText,
+				            ChName & " is " & FORMAT ( DIVIDE ( CALCULATE ( [Net Revenue], dim_channel[channel_name] = ChName ), [Net Revenue] ), "0%" )
+				                & " of revenue at the lowest channel margin, " & ChMargin & "; " & SkuText
+				        )
+				    )
+				```
+			displayFolder: Display
+
+		measure 'Insight Expense' = ```
+				VAR V = [Expense Variance %]
+				VAR Overs = TOPN ( 2, FILTER ( VALUES ( dim_cost_center[cost_center_name] ), [Expense Variance %] > 0 ), [Expense Variance %], DESC )
+				VAR N = COUNTROWS ( Overs )
+				VAR Top1 = TOPN ( 1, Overs, [Expense Variance %], DESC )
+				VAR Top2 = TOPN ( 1, Overs, [Expense Variance %], ASC )
+				VAR Tail =
+				    IF (
+				        N = 0, "",
+				        IF (
+				            N = 1,
+				            "; " & MAXX ( Top1, dim_cost_center[cost_center_name] ) & " (" & FORMAT ( MAXX ( Top1, [Expense Variance %] ), "+0.0%" ) & ") is the main overrun",
+				            "; " & MAXX ( Top1, dim_cost_center[cost_center_name] ) & " (" & FORMAT ( MAXX ( Top1, [Expense Variance %] ), "+0.0%" ) & ") and "
+				                & MAXX ( Top2, dim_cost_center[cost_center_name] ) & " (" & FORMAT ( MAXX ( Top2, [Expense Variance %] ), "+0.0%" ) & ") are the main overruns"
+				        )
+				    )
+				RETURN
+				    IF ( NOT ISBLANK ( V ), "Spend ran " & FORMAT ( ABS ( V ), "0.0%" ) & IF ( V < 0, " under", " over" ) & " budget" & Tail & "." )
+				```
+			displayFolder: Display
+
+		measure 'Insight Inventory' = ```
+				IF (
+				    NOT ISBLANK ( [Inventory Value] ),
+				    "Stock stands at " & FORMAT ( [Inventory Value], "$#,##0" ) & ", turning " & FORMAT ( [Inventory Turns (annualised)], "0.00" )
+				        & " times a year and covering " & FORMAT ( [Days of Inventory on Hand], "0.0" ) & " days of sales."
+				)
+				```
+			displayFolder: Display
+
+		measure 'Variance Colour' = ```
+				VAR V = [Expense Variance %]
+				RETURN IF ( V > 0.01, "#F87171", IF ( V < -0.01, "#34D399", "#7A7699" ) )
+				```
+			displayFolder: Display
+
+		measure 'Return Rate Colour' = ```
+				IF ( [Return Rate %] >= 0.11, "#F87171", "#F2F0FA" )
+				```
+			displayFolder: Display
+
+		measure 'Gross Margin Colour' = ```
+				VAR AllGm = CALCULATE ( [Gross Margin %], ALL ( dim_product ) )
+				RETURN IF ( NOT ISBLANK ( [Gross Margin %] ) && [Gross Margin %] < AllGm, "#FBBF24", "#F2F0FA" )
+				```
+			displayFolder: Display
+
+		measure 'Gross Margin All Products' = ```
+				CALCULATE ( [Gross Margin %], ALL ( dim_product ) )
+				```
+			formatString: 0.0%
+			displayFolder: Display
+
+		measure 'Category Colour' = ```
+				SWITCH (
+				    SELECTEDVALUE ( dim_product[category] ),
+				    "Bath", "#5A91D0",
+				    "Bedroom", "#2FA58C",
+				    "Kitchen", "#B8609A",
+				    "Living", "#CC744A",
+				    "#A78BFA"
+				)
+				```
+			displayFolder: Display
+
+		measure 'Gross Margin Bar Colour' = ```
+				VAR AllGm = CALCULATE ( [Gross Margin %], ALL ( dim_product ) )
+				RETURN IF ( NOT ISBLANK ( [Gross Margin %] ) && [Gross Margin %] < AllGm, "#FBBF24", "#A78BFA" )
+				```
+			displayFolder: Display
+

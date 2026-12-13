@@ -1,0 +1,14 @@
+account_key,account_code,account_name,account_group
+1,6100,Sales salaries,People
+2,6110,Corporate salaries,People
+3,6120,Warehouse labour,People
+4,6200,Advertising,Marketing
+5,6210,Promotions,Marketing
+6,6300,Sales commissions,Selling
+7,6310,Marketplace fees,Selling
+8,6400,Warehouse rent,Facilities
+9,6410,Office rent,Facilities
+10,6430,Packaging,Operations
+11,6500,Software,Administration
+12,6510,Professional fees,Administration
+13,6520,Insurance,Administration

@@ -1,0 +1,461 @@
+customer_key,customer_id,segment
+1,C0001,Consumer
+2,C0002,Consumer
+3,C0003,Consumer
+4,C0004,Consumer
+5,C0005,Consumer
+6,C0006,Consumer
+7,C0007,Consumer
+8,C0008,Consumer
+9,C0009,Consumer
+10,C0010,Consumer
+11,C0011,Consumer
+12,C0012,Consumer
+13,C0013,Consumer
+14,C0014,Consumer
+15,C0015,Consumer
+16,C0016,Consumer
+17,C0017,Consumer
+18,C0018,Consumer
+19,C0019,Consumer
+20,C0020,Consumer
+21,C0021,Consumer
+22,C0022,Consumer
+23,C0023,Consumer
+24,C0024,Consumer
+25,C0025,Consumer
+26,C0026,Consumer
+27,C0027,Consumer
+28,C0028,Consumer
+29,C0029,Consumer
+30,C0030,Consumer
+31,C0031,Consumer
+32,C0032,Consumer
+33,C0033,Consumer
+34,C0034,Consumer
+35,C0035,Consumer
+36,C0036,Consumer
+37,C0037,Consumer
+38,C0038,Consumer
+39,C0039,Consumer
+40,C0040,Consumer
+41,C0041,Consumer
+42,C0042,Consumer
+43,C0043,Consumer
+44,C0044,Consumer
+45,C0045,Consumer
+46,C0046,Consumer
+47,C0047,Consumer
+48,C0048,Consumer
+49,C0049,Consumer
+50,C0050,Consumer
+51,C0051,Consumer
+52,C0052,Consumer
+53,C0053,Consumer
+54,C0054,Consumer
+55,C0055,Consumer
+56,C0056,Consumer
+57,C0057,Consumer
+58,C0058,Consumer
+59,C0059,Consumer
+60,C0060,Consumer
+61,C0061,Consumer
+62,C0062,Consumer
+63,C0063,Consumer
+64,C0064,Consumer
+65,C0065,Consumer
+66,C0066,Consumer
+67,C0067,Consumer
+68,C0068,Consumer
+69,C0069,Consumer
+70,C0070,Consumer
+71,C0071,Consumer
+72,C0072,Consumer
+73,C0073,Consumer
+74,C0074,Consumer
+75,C0075,Consumer
+76,C0076,Consumer
+77,C0077,Consumer
+78,C0078,Consumer
+79,C0079,Consumer
+80,C0080,Consumer
+81,C0081,Consumer
+82,C0082,Consumer
+83,C0083,Consumer
+84,C0084,Consumer
+85,C0085,Consumer
+86,C0086,Consumer
+87,C0087,Consumer
+88,C0088,Consumer
+89,C0089,Consumer
+90,C0090,Consumer
+91,C0091,Consumer
+92,C0092,Consumer
+93,C0093,Consumer
+94,C0094,Consumer
+95,C0095,Consumer
+96,C0096,Consumer
+97,C0097,Consumer
+98,C0098,Consumer
+99,C0099,Consumer
+100,C0100,Consumer
+101,C0101,Consumer
+102,C0102,Consumer
+103,C0103,Consumer
+104,C0104,Consumer
+105,C0105,Consumer
+106,C0106,Consumer
+107,C0107,Consumer
+108,C0108,Consumer
+109,C0109,Consumer
+110,C0110,Consumer
+111,C0111,Consumer
+112,C0112,Consumer
+113,C0113,Consumer
+114,C0114,Consumer
+115,C0115,Consumer
+116,C0116,Consumer
+117,C0117,Consumer
+118,C0118,Consumer
+119,C0119,Consumer
+120,C0120,Consumer
+121,C0121,Consumer
+122,C0122,Consumer
+123,C0123,Consumer
+124,C0124,Consumer
+125,C0125,Consumer
+126,C0126,Consumer
+127,C0127,Consumer
+128,C0128,Consumer
+129,C0129,Consumer
+130,C0130,Consumer
+131,C0131,Consumer
+132,C0132,Consumer
+133,C0133,Consumer
+134,C0134,Consumer
+135,C0135,Consumer
+136,C0136,Consumer
+137,C0137,Consumer
+138,C0138,Consumer
+139,C0139,Consumer
+140,C0140,Consumer
+141,C0141,Consumer
+142,C0142,Consumer
+143,C0143,Consumer
+144,C0144,Consumer
+145,C0145,Consumer
+146,C0146,Consumer
+147,C0147,Consumer
+148,C0148,Consumer
+149,C0149,Consumer
+150,C0150,Consumer
+151,C0151,Consumer
+152,C0152,Consumer
+153,C0153,Consumer
+154,C0154,Consumer
+155,C0155,Consumer
+156,C0156,Consumer
+157,C0157,Consumer
+158,C0158,Consumer
+159,C0159,Consumer
+160,C0160,Consumer
+161,C0161,Consumer
+162,C0162,Consumer
+163,C0163,Consumer
+164,C0164,Consumer
+165,C0165,Consumer
+166,C0166,Consumer
+167,C0167,Consumer
+168,C0168,Consumer
+169,C0169,Consumer
+170,C0170,Consumer
+171,C0171,Consumer
+172,C0172,Consumer
+173,C0173,Consumer
+174,C0174,Consumer
+175,C0175,Consumer
+176,C0176,Consumer
+177,C0177,Consumer
+178,C0178,Consumer
+179,C0179,Consumer
+180,C0180,Consumer
+181,C0181,Consumer
+182,C0182,Consumer
+183,C0183,Consumer
+184,C0184,Consumer
+185,C0185,Consumer
+186,C0186,Consumer
+187,C0187,Consumer
+188,C0188,Consumer
+189,C0189,Consumer
+190,C0190,Consumer
+191,C0191,Consumer
+192,C0192,Consumer
+193,C0193,Consumer
+194,C0194,Consumer
+195,C0195,Consumer
+196,C0196,Consumer
+197,C0197,Consumer
+198,C0198,Consumer
+199,C0199,Consumer
+200,C0200,Consumer
+201,C0201,Consumer
+202,C0202,Consumer
+203,C0203,Consumer
+204,C0204,Consumer
+205,C0205,Consumer
+206,C0206,Consumer
+207,C0207,Consumer
+208,C0208,Consumer
+209,C0209,Consumer
+210,C0210,Consumer
+211,C0211,Consumer
+212,C0212,Consumer
+213,C0213,Consumer
+214,C0214,Consumer
+215,C0215,Consumer
+216,C0216,Consumer
+217,C0217,Consumer
+218,C0218,Consumer
+219,C0219,Consumer
+220,C0220,Consumer
+221,C0221,Consumer
+222,C0222,Consumer
+223,C0223,Consumer
+224,C0224,Consumer
+225,C0225,Consumer
+226,C0226,Consumer
+227,C0227,Consumer
+228,C0228,Consumer
+229,C0229,Consumer
+230,C0230,Consumer
+231,C0231,Consumer
+232,C0232,Consumer
+233,C0233,Consumer
+234,C0234,Consumer
+235,C0235,Consumer
+236,C0236,Consumer
+237,C0237,Consumer
+238,C0238,Consumer
+239,C0239,Consumer
+240,C0240,Consumer
+241,C0241,Consumer
+242,C0242,Consumer
+243,C0243,Consumer
+244,C0244,Consumer
+245,C0245,Consumer
+246,C0246,Consumer
+247,C0247,Consumer
+248,C0248,Consumer
+249,C0249,Consumer
+250,C0250,Consumer
+251,C0251,Consumer
+252,C0252,Consumer
+253,C0253,Consumer
+254,C0254,Consumer
+255,C0255,Consumer
+256,C0256,Consumer
+257,C0257,Consumer
+258,C0258,Consumer
+259,C0259,Consumer
+260,C0260,Consumer
+261,C0261,Consumer
+262,C0262,Consumer
+263,C0263,Consumer
+264,C0264,Consumer
+265,C0265,Consumer
+266,C0266,Consumer
+267,C0267,Consumer
+268,C0268,Consumer
+269,C0269,Consumer
+270,C0270,Consumer
+271,C0271,Consumer
+272,C0272,Consumer
+273,C0273,Consumer
+274,C0274,Consumer
+275,C0275,Consumer
+276,C0276,Consumer
+277,C0277,Consumer
+278,C0278,Consumer
+279,C0279,Consumer
+280,C0280,Consumer
+281,C0281,Consumer
+282,C0282,Consumer
+283,C0283,Consumer
+284,C0284,Consumer
+285,C0285,Consumer
+286,C0286,Consumer
+287,C0287,Consumer
+288,C0288,Consumer
+289,C0289,Consumer
+290,C0290,Consumer
+291,C0291,Consumer
+292,C0292,Consumer
+293,C0293,Consumer
+294,C0294,Consumer
+295,C0295,Consumer
+296,C0296,Consumer
+297,C0297,Consumer
+298,C0298,Consumer
+299,C0299,Consumer
+300,C0300,Consumer
+301,C0301,Retail partner
+302,C0302,Retail partner
+303,C0303,Retail partner
+304,C0304,Retail partner
+305,C0305,Retail partner
+306,C0306,Retail partner
+307,C0307,Retail partner
+308,C0308,Retail partner
+309,C0309,Retail partner
+310,C0310,Retail partner
+311,C0311,Retail partner
+312,C0312,Retail partner
+313,C0313,Retail partner
+314,C0314,Retail partner
+315,C0315,Retail partner
+316,C0316,Retail partner
+317,C0317,Retail partner
+318,C0318,Retail partner
+319,C0319,Retail partner
+320,C0320,Retail partner
+321,C0321,Retail partner
+322,C0322,Retail partner
+323,C0323,Retail partner
+324,C0324,Retail partner
+325,C0325,Retail partner
+326,C0326,Retail partner
+327,C0327,Retail partner
+328,C0328,Retail partner
+329,C0329,Retail partner
+330,C0330,Retail partner
+331,C0331,Retail partner
+332,C0332,Retail partner
+333,C0333,Retail partner
+334,C0334,Retail partner
+335,C0335,Retail partner
+336,C0336,Retail partner
+337,C0337,Retail partner
+338,C0338,Retail partner
+339,C0339,Retail partner
+340,C0340,Retail partner
+341,C0341,Marketplace shopper
+342,C0342,Marketplace shopper
+343,C0343,Marketplace shopper
+344,C0344,Marketplace shopper
+345,C0345,Marketplace shopper
+346,C0346,Marketplace shopper
+347,C0347,Marketplace shopper
+348,C0348,Marketplace shopper
+349,C0349,Marketplace shopper
+350,C0350,Marketplace shopper
+351,C0351,Marketplace shopper
+352,C0352,Marketplace shopper
+353,C0353,Marketplace shopper
+354,C0354,Marketplace shopper
+355,C0355,Marketplace shopper
+356,C0356,Marketplace shopper
+357,C0357,Marketplace shopper
+358,C0358,Marketplace shopper
+359,C0359,Marketplace shopper
+360,C0360,Marketplace shopper
+361,C0361,Marketplace shopper
+362,C0362,Marketplace shopper
+363,C0363,Marketplace shopper
+364,C0364,Marketplace shopper
+365,C0365,Marketplace shopper
+366,C0366,Marketplace shopper
+367,C0367,Marketplace shopper
+368,C0368,Marketplace shopper
+369,C0369,Marketplace shopper
+370,C0370,Marketplace shopper
+371,C0371,Marketplace shopper
+372,C0372,Marketplace shopper
+373,C0373,Marketplace shopper
+374,C0374,Marketplace shopper
+375,C0375,Marketplace shopper
+376,C0376,Marketplace shopper
+377,C0377,Marketplace shopper
+378,C0378,Marketplace shopper
+379,C0379,Marketplace shopper
+380,C0380,Marketplace shopper
+381,C0381,Marketplace shopper
+382,C0382,Marketplace shopper
+383,C0383,Marketplace shopper
+384,C0384,Marketplace shopper
+385,C0385,Marketplace shopper
+386,C0386,Marketplace shopper
+387,C0387,Marketplace shopper
+388,C0388,Marketplace shopper
+389,C0389,Marketplace shopper
+390,C0390,Marketplace shopper
+391,C0391,Marketplace shopper
+392,C0392,Marketplace shopper
+393,C0393,Marketplace shopper
+394,C0394,Marketplace shopper
+395,C0395,Marketplace shopper
+396,C0396,Marketplace shopper
+397,C0397,Marketplace shopper
+398,C0398,Marketplace shopper
+399,C0399,Marketplace shopper
+400,C0400,Marketplace shopper
+401,C0401,Marketplace shopper
+402,C0402,Marketplace shopper
+403,C0403,Marketplace shopper
+404,C0404,Marketplace shopper
+405,C0405,Marketplace shopper
+406,C0406,Marketplace shopper
+407,C0407,Marketplace shopper
+408,C0408,Marketplace shopper
+409,C0409,Marketplace shopper
+410,C0410,Marketplace shopper
+411,C0411,Marketplace shopper
+412,C0412,Marketplace shopper
+413,C0413,Marketplace shopper
+414,C0414,Marketplace shopper
+415,C0415,Marketplace shopper
+416,C0416,Marketplace shopper
+417,C0417,Marketplace shopper
+418,C0418,Marketplace shopper
+419,C0419,Marketplace shopper
+420,C0420,Marketplace shopper
+421,C0421,Marketplace shopper
+422,C0422,Marketplace shopper
+423,C0423,Marketplace shopper
+424,C0424,Marketplace shopper
+425,C0425,Marketplace shopper
+426,C0426,Marketplace shopper
+427,C0427,Marketplace shopper
+428,C0428,Marketplace shopper
+429,C0429,Marketplace shopper
+430,C0430,Marketplace shopper
+431,C0431,Marketplace shopper
+432,C0432,Marketplace shopper
+433,C0433,Marketplace shopper
+434,C0434,Marketplace shopper
+435,C0435,Marketplace shopper
+436,C0436,Marketplace shopper
+437,C0437,Marketplace shopper
+438,C0438,Marketplace shopper
+439,C0439,Marketplace shopper
+440,C0440,Marketplace shopper
+441,C0441,Marketplace shopper
+442,C0442,Marketplace shopper
+443,C0443,Marketplace shopper
+444,C0444,Marketplace shopper
+445,C0445,Marketplace shopper
+446,C0446,Marketplace shopper
+447,C0447,Marketplace shopper
+448,C0448,Marketplace shopper
+449,C0449,Marketplace shopper
+450,C0450,Marketplace shopper
+451,C0451,Marketplace shopper
+452,C0452,Marketplace shopper
+453,C0453,Marketplace shopper
+454,C0454,Marketplace shopper
+455,C0455,Marketplace shopper
+456,C0456,Marketplace shopper
+457,C0457,Marketplace shopper
+458,C0458,Marketplace shopper
+459,C0459,Marketplace shopper
+460,C0460,Marketplace shopper

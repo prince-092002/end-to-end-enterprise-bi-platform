@@ -1,0 +1,7 @@
+cost_center,cost_center_type,linked_channel,linked_warehouse
+Online,Channel,Online,
+Wholesale,Channel,Wholesale,
+Marketplace,Channel,Marketplace,
+East,Warehouse,,East
+West,Warehouse,,West
+Corporate,Corporate,,

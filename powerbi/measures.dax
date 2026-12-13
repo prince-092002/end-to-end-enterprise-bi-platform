@@ -1,0 +1,287 @@
+// measures.dax: every measure in business-documents/3-model-spec.md section 4. Each block is ONE measure:
+// Modeling > New measure, paste from the name line down to the blank line (never the // lines). Home table in [brackets].
+// Names, folders and formats are as listed; the format string is the one expected_values.md uses.
+// Before the measures: Table tools > Mark as date table on dim_date, Date column = date.
+// Divisions use DIVIDE, so a zero or blank denominator shows blank (model spec: divide-by-zero rule).
+
+
+// ===== Folder: Sales
+
+// [fact_sales] format $#,##0
+Net Revenue = SUM ( fact_sales[net_revenue] )
+
+// [fact_sales] format #,##0
+Gross Units Sold = CALCULATE ( SUM ( fact_sales[quantity] ), fact_sales[quantity] > 0 )
+
+// [fact_sales] format #,##0
+Returned Units = -CALCULATE ( SUM ( fact_sales[quantity] ), fact_sales[quantity] < 0 )
+
+// [fact_sales] format 0.0%
+Return Rate % = DIVIDE ( [Returned Units], [Gross Units Sold] )
+
+// [fact_sales] format #,##0. Orders with at least one positive line (a return line alone does not count).
+Orders = CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ), fact_sales[quantity] > 0 )
+
+// [fact_sales] format $#,##0.00
+Average Order Value = DIVIDE ( [Net Revenue], [Orders] )
+
+// [fact_sales] format $#,##0
+COGS = SUM ( fact_sales[cogs] )
+
+// [fact_sales] format 0.0%
+Gross Margin % = DIVIDE ( [Net Revenue] - [COGS], [Net Revenue] )
+
+// [fact_sales] format $#,##0. Blank unless the whole prior-year period lies inside the data, so 2024 and the whole period are blank.
+Net Revenue Prior Year =
+VAR DataStart = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )  // not FirstDate: that is a reserved DAX function name
+RETURN
+    IF (
+        EDATE ( MIN ( dim_date[date] ), -12 ) >= DataStart,
+        CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+    )
+
+// [fact_sales] format 0.0%
+Revenue YoY % =
+VAR PY = [Net Revenue Prior Year]
+RETURN
+    IF ( NOT ISBLANK ( PY ), DIVIDE ( [Net Revenue] - PY, PY ) )
+
+
+// ===== Folder: Expense
+
+// [fact_expense] format $#,##0
+Operating Expense = SUM ( fact_expense[amount] )
+
+// [fact_budget] format $#,##0
+Budget Expense = SUM ( fact_budget[budget_amount] )
+
+// [fact_expense] format 0.0%
+Expense Variance % = DIVIDE ( [Operating Expense] - [Budget Expense], [Budget Expense] )
+
+// [fact_sales] format 0.0%
+Operating Margin % = DIVIDE ( [Net Revenue] - [COGS] - [Operating Expense], [Net Revenue] )
+
+
+// ===== Folder: Inventory
+
+// [fact_inventory] format $#,##0. Stock at the last month-end inside the filter. Overriding dim_date[date] is safe because LastMonthEnd already lies inside the current filter.
+Inventory Value =
+VAR LastMonthEnd = CALCULATE ( MAX ( dim_date[date] ), dim_date[month_end_flag] = 1 )
+RETURN
+    CALCULATE ( SUM ( fact_inventory[inventory_value] ), dim_date[date] = LastMonthEnd )
+
+// [fact_inventory] format $#,##0. Stock rows exist only at month ends, so each month's SUM is that month-end total; blank months are skipped.
+Average Inventory =
+AVERAGEX ( VALUES ( dim_date[year_month] ), CALCULATE ( SUM ( fact_inventory[inventory_value] ) ) )
+
+// [dim_date] format 0
+Months in Filter = DISTINCTCOUNT ( dim_date[year_month] )
+
+// [dim_date] format 0
+Days in Filter = COUNTROWS ( dim_date )
+
+// [fact_inventory] format 0.00
+Inventory Turns (annualised) = DIVIDE ( [COGS] * 12, [Average Inventory] * [Months in Filter] )
+
+// [fact_inventory] format 0.0
+Days of Inventory on Hand = DIVIDE ( [Average Inventory] * [Days in Filter], [COGS] )
+
+
+// ===== Folder: Data quality
+
+// [rejected_rows] format #,##0. Blank (not 0) when the table is empty; the Channel and Warehouse roles filter it to nothing.
+Rejected Rows = COUNTROWS ( rejected_rows )
+
+
+// ===== Folder: Display
+// Display-only measures for the dark redesign: reference texts, insight sentences and colours. They are not in model-spec section 4 and no KPI uses them.
+// "Latest year" is the last year in dim_date, never a typed year. Text formats: $x.xxM = FORMAT ( v, "$#,##0,,.00" ) & "M".
+// Signed glyph label formats (Format pane > Data label / Value > Display format, or Column formatting > Custom format string; not measures):
+//   Percent change:     ▲ +0.0%;▼ −0.0%;0.0%
+//   Percent, no glyph:  +0.0%;−0.0%;0.0%
+//   Dollar change:      ▲ +$#,##0;▼ −$#,##0;$0
+// The minus sign in those strings is U+2212, the same character the mock uses.
+
+// [dim_date] format 0
+Latest Year = CALCULATE ( MAX ( dim_date[year] ), ALL ( dim_date ) )
+
+// [fact_sales] format 0.0%. Same as Revenue YoY % when that is not blank. With no single year selected (whole period) it shows the latest year against the one before.
+// Assumes the report's Year and Month dropdown slicers: a date-range slicer that starts mid-2024 is not supported.
+Revenue YoY Display =
+VAR Yoy = [Revenue YoY %]
+VAR Y = [Latest Year]
+VAR Cur = CALCULATE ( [Net Revenue], dim_date[year] = Y )
+VAR Prior = CALCULATE ( [Net Revenue], dim_date[year] = Y - 1 )
+RETURN
+    IF ( NOT ISBLANK ( Yoy ) || HASONEVALUE ( dim_date[year] ), Yoy, DIVIDE ( Cur - Prior, Prior ) )
+
+// [fact_sales] format text, e.g. "2025: $4.90M". The 11 Latest measures repeat this pattern: the latest year, the same measure for that year, the measure's own format; blank when that value is blank.
+Net Revenue Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Net Revenue], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0,,.00" ) & "M" )
+
+// [fact_sales] format text, e.g. "2025: 85,601"
+Gross Units Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Gross Units Sold], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "#,##0" ) )
+
+// [fact_sales] format text, e.g. "2025: $375.62"
+Average Order Value Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Average Order Value], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0.00" ) )
+
+// [fact_sales] format text, e.g. "2025: 6.1%"
+Return Rate Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Return Rate %], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+
+// [fact_sales] format text, e.g. "2025: 44.7%"
+Gross Margin Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Gross Margin %], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+
+// [fact_sales] format text, e.g. "2025: 14.6%"
+Operating Margin Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Operating Margin %], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+
+// [fact_expense] format text, e.g. "2025: $1.48M"
+Operating Expense Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Operating Expense], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0,,.00" ) & "M" )
+
+// [fact_budget] format text, e.g. "2025: $1.46M"
+Budget Expense Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Budget Expense], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "$#,##0,,.00" ) & "M" )
+
+// [fact_expense] format text, e.g. "2025: 1.5%"
+Expense Variance Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Expense Variance %], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0%" ) )
+
+// [fact_inventory] format text, e.g. "2025: 4.89"
+Inventory Turns Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Inventory Turns (annualised)], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.00" ) )
+
+// [fact_inventory] format text, e.g. "2025: 74.6"
+Days of Inventory Latest =
+VAR Y = [Latest Year]
+VAR V = CALCULATE ( [Days of Inventory on Hand], dim_date[year] = Y )
+RETURN IF ( NOT ISBLANK ( V ), Y & ": " & FORMAT ( V, "0.0" ) )
+
+// [fact_expense] format text, e.g. "$2.80M vs $2.76M budget". Reacts to the current filters (not the latest year).
+Expense vs Budget Text =
+IF ( NOT ISBLANK ( [Operating Expense] ), FORMAT ( [Operating Expense], "$#,##0,,.00" ) & "M vs " & FORMAT ( [Budget Expense], "$#,##0,,.00" ) & "M budget" )
+
+// [fact_expense] format text: "over budget", "under budget" or "on budget"; blank when there is no variance.
+Budget Status Word =
+VAR V = [Expense Variance %]
+RETURN IF ( NOT ISBLANK ( V ), IF ( V > 0, "over budget", IF ( V < 0, "under budget", "on budget" ) ) )
+
+// [fact_sales] format text. Revenue and months follow the current filter. The growth clause compares the selected year (else the latest year) with the year before; with no prior year (2024) it is dropped and the margin is the current filter's.
+Insight Overview =
+VAR Y = IF ( HASONEVALUE ( dim_date[year] ), MAX ( dim_date[year] ), [Latest Year] )
+VAR Yoy = [Revenue YoY Display]
+VAR Mo = [Months in Filter]
+RETURN
+    IF (
+        NOT ISBLANK ( [Net Revenue] ),
+        "Net revenue reached " & FORMAT ( [Net Revenue], "$#,##0,,.00" ) & "M over " & Mo & IF ( Mo = 1, " month", " months" )
+            & IF (
+                ISBLANK ( Yoy ),
+                " at a " & FORMAT ( [Gross Margin %], "0.0%" ) & " gross margin.",
+                "; " & Y & IF ( Yoy < 0, " fell ", " grew " ) & FORMAT ( ABS ( Yoy ), "0.0%" ) & " on " & ( Y - 1 )
+                    & " at a " & FORMAT ( CALCULATE ( [Gross Margin %], dim_date[year] = Y ), "0.0%" ) & " gross margin."
+            )
+    )
+
+// [fact_sales] format text. Names the lowest-margin channel (so the sentence stays true under any filter) and the SKU with the highest return rate. One visible channel (Channel Manager role) gets neutral wording. Ties take one name (MAXX).
+Insight Sales =
+VAR Ch = TOPN ( 1, FILTER ( VALUES ( dim_channel[channel_name] ), NOT ISBLANK ( [Gross Margin %] ) ), [Gross Margin %], ASC )
+VAR Sku = TOPN ( 1, FILTER ( VALUES ( dim_product[sku] ), NOT ISBLANK ( [Return Rate %] ) ), [Return Rate %], DESC )
+VAR ChName = MAXX ( Ch, dim_channel[channel_name] )
+VAR SkuName = MAXX ( Sku, dim_product[sku] )
+VAR ChMargin = FORMAT ( CALCULATE ( [Gross Margin %], dim_channel[channel_name] = ChName ), "0.0%" )
+VAR SkuText = SkuName & " returns " & FORMAT ( CALCULATE ( [Return Rate %], dim_product[sku] = SkuName ), "0.0%" ) & "."
+RETURN
+    IF (
+        NOT ISBLANK ( ChName ),
+        IF (
+            COUNTROWS ( VALUES ( dim_channel[channel_name] ) ) = 1,
+            ChName & " margin is " & ChMargin & "; " & SkuText,
+            ChName & " is " & FORMAT ( DIVIDE ( CALCULATE ( [Net Revenue], dim_channel[channel_name] = ChName ), [Net Revenue] ), "0%" )
+                & " of revenue at the lowest channel margin, " & ChMargin & "; " & SkuText
+        )
+    )
+
+// [fact_expense] format text. Names up to two cost centres over budget (variance above 0), largest first.
+Insight Expense =
+VAR V = [Expense Variance %]
+VAR Overs = TOPN ( 2, FILTER ( VALUES ( dim_cost_center[cost_center_name] ), [Expense Variance %] > 0 ), [Expense Variance %], DESC )
+VAR N = COUNTROWS ( Overs )
+VAR Top1 = TOPN ( 1, Overs, [Expense Variance %], DESC )
+VAR Top2 = TOPN ( 1, Overs, [Expense Variance %], ASC )
+VAR Tail =
+    IF (
+        N = 0, "",
+        IF (
+            N = 1,
+            "; " & MAXX ( Top1, dim_cost_center[cost_center_name] ) & " (" & FORMAT ( MAXX ( Top1, [Expense Variance %] ), "+0.0%" ) & ") is the main overrun",
+            "; " & MAXX ( Top1, dim_cost_center[cost_center_name] ) & " (" & FORMAT ( MAXX ( Top1, [Expense Variance %] ), "+0.0%" ) & ") and "
+                & MAXX ( Top2, dim_cost_center[cost_center_name] ) & " (" & FORMAT ( MAXX ( Top2, [Expense Variance %] ), "+0.0%" ) & ") are the main overruns"
+        )
+    )
+RETURN
+    IF ( NOT ISBLANK ( V ), "Spend ran " & FORMAT ( ABS ( V ), "0.0%" ) & IF ( V < 0, " under", " over" ) & " budget" & Tail & "." )
+
+// [fact_inventory] format text
+Insight Inventory =
+IF (
+    NOT ISBLANK ( [Inventory Value] ),
+    "Stock stands at " & FORMAT ( [Inventory Value], "$#,##0" ) & ", turning " & FORMAT ( [Inventory Turns (annualised)], "0.00" )
+        & " times a year and covering " & FORMAT ( [Days of Inventory on Hand], "0.0" ) & " days of sales."
+)
+
+// [fact_expense] format text, for Format > Fill/Font color > Field value. Over budget by more than 1% red, under by more than 1% green, else grey. Use #B4B0CC instead of the grey for text.
+Variance Colour =
+VAR V = [Expense Variance %]
+RETURN IF ( V > 0.01, "#F87171", IF ( V < -0.01, "#34D399", "#7A7699" ) )
+
+// [fact_sales] format text, for Field value color. 11% or higher red, else the text colour.
+Return Rate Colour = IF ( [Return Rate %] >= 0.11, "#F87171", "#F2F0FA" )
+
+// [fact_sales] format text, for Field value color. Amber when below the margin of all products (category and SKU filters removed, other slicers kept), else the text colour. For product, category or SKU grain only (other grains compare with the wrong total).
+Gross Margin Colour =
+VAR AllGm = CALCULATE ( [Gross Margin %], ALL ( dim_product ) )
+RETURN IF ( NOT ISBLANK ( [Gross Margin %] ) && [Gross Margin %] < AllGm, "#FBBF24", "#F2F0FA" )
+
+// [fact_sales] format 0.0%. The company-average reference line for the category margin chart: category and SKU filters removed, other slicers kept.
+Gross Margin All Products = CALCULATE ( [Gross Margin %], ALL ( dim_product ) )
+
+// [fact_sales] format text, for Field value color. Fixed colour per category (Bath, Bedroom, Kitchen, Living), violet for anything else. Works at SKU grain because each SKU has one category.
+Category Colour =
+SWITCH (
+    SELECTEDVALUE ( dim_product[category] ),
+    "Bath", "#5A91D0",
+    "Bedroom", "#2FA58C",
+    "Kitchen", "#B8609A",
+    "Living", "#CC744A",
+    "#A78BFA"
+)
+
+// [fact_sales] format text, for column colour (field value) in the category margin chart. Amber when below the margin of all products (category and SKU filters removed, other slicers kept), else violet. Bar version of Gross Margin Colour, whose default is the text colour.
+Gross Margin Bar Colour =
+VAR AllGm = CALCULATE ( [Gross Margin %], ALL ( dim_product ) )
+RETURN IF ( NOT ISBLANK ( [Gross Margin %] ) && [Gross Margin %] < AllGm, "#FBBF24", "#A78BFA" )

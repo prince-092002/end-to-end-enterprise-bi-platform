@@ -1,0 +1,57 @@
+// rls_roles.dax: row-level security per business-documents/3-model-spec.md section 5.
+// Modeling > Manage roles. Create the role, pick the table, switch to the DAX editor and paste the expression.
+// security_user_access has no relationship; the filters read it directly. Test with View as (UAT-05 to UAT-10).
+
+// ===== Role: Channel Manager
+// Table: dim_channel
+[channel_key] IN CALCULATETABLE (
+    VALUES ( security_user_access[channel_key] ),
+    security_user_access[user_upn] = USERPRINCIPALNAME (),
+    security_user_access[role] = "Channel"
+)
+
+// Table: dim_cost_center
+[cost_center_type] = "Channel"
+    && [linked_channel_key] IN CALCULATETABLE (
+        VALUES ( security_user_access[channel_key] ),
+        security_user_access[user_upn] = USERPRINCIPALNAME (),
+        security_user_access[role] = "Channel"
+    )
+
+// Table: dim_warehouse (a mapped Channel Manager sees all warehouses; an unmapped user sees none)
+NOT ISEMPTY (
+    FILTER (
+        security_user_access,
+        security_user_access[user_upn] = USERPRINCIPALNAME ()
+            && security_user_access[role] = "Channel"
+    )
+)
+
+// Table: rejected_rows
+FALSE ()
+
+// Table: fact_inventory: no filter (reached through dim_warehouse)
+
+
+// ===== Role: Warehouse Manager
+// Table: dim_warehouse
+[warehouse_key] IN CALCULATETABLE (
+    VALUES ( security_user_access[warehouse_key] ),
+    security_user_access[user_upn] = USERPRINCIPALNAME (),
+    security_user_access[role] = "Warehouse"
+)
+
+// Table: dim_cost_center
+[cost_center_type] = "Warehouse"
+    && [linked_warehouse_key] IN CALCULATETABLE (
+        VALUES ( security_user_access[warehouse_key] ),
+        security_user_access[user_upn] = USERPRINCIPALNAME (),
+        security_user_access[role] = "Warehouse"
+    )
+
+// Table: rejected_rows
+FALSE ()
+
+
+// ===== Role: Full Access
+// No table filters: all rows, including the Corporate cost centre and rejected_rows.

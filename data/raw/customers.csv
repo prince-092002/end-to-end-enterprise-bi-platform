@@ -1,0 +1,461 @@
+customer_id,segment
+C0001,Consumer
+C0002,Consumer
+C0003,Consumer
+C0004,Consumer
+C0005,Consumer
+C0006,Consumer
+C0007,Consumer
+C0008,Consumer
+C0009,Consumer
+C0010,Consumer
+C0011,Consumer
+C0012,Consumer
+C0013,Consumer
+C0014,Consumer
+C0015,Consumer
+C0016,Consumer
+C0017,Consumer
+C0018,Consumer
+C0019,Consumer
+C0020,Consumer
+C0021,Consumer
+C0022,Consumer
+C0023,Consumer
+C0024,Consumer
+C0025,Consumer
+C0026,Consumer
+C0027,Consumer
+C0028,Consumer
+C0029,Consumer
+C0030,Consumer
+C0031,Consumer
+C0032,Consumer
+C0033,Consumer
+C0034,Consumer
+C0035,Consumer
+C0036,Consumer
+C0037,Consumer
+C0038,Consumer
+C0039,Consumer
+C0040,Consumer
+C0041,Consumer
+C0042,Consumer
+C0043,Consumer
+C0044,Consumer
+C0045,Consumer
+C0046,Consumer
+C0047,Consumer
+C0048,Consumer
+C0049,Consumer
+C0050,Consumer
+C0051,Consumer
+C0052,Consumer
+C0053,Consumer
+C0054,Consumer
+C0055,Consumer
+C0056,Consumer
+C0057,Consumer
+C0058,Consumer
+C0059,Consumer
+C0060,Consumer
+C0061,Consumer
+C0062,Consumer
+C0063,Consumer
+C0064,Consumer
+C0065,Consumer
+C0066,Consumer
+C0067,Consumer
+C0068,Consumer
+C0069,Consumer
+C0070,Consumer
+C0071,Consumer
+C0072,Consumer
+C0073,Consumer
+C0074,Consumer
+C0075,Consumer
+C0076,Consumer
+C0077,Consumer
+C0078,Consumer
+C0079,Consumer
+C0080,Consumer
+C0081,Consumer
+C0082,Consumer
+C0083,Consumer
+C0084,Consumer
+C0085,Consumer
+C0086,Consumer
+C0087,Consumer
+C0088,Consumer
+C0089,Consumer
+C0090,Consumer
+C0091,Consumer
+C0092,Consumer
+C0093,Consumer
+C0094,Consumer
+C0095,Consumer
+C0096,Consumer
+C0097,Consumer
+C0098,Consumer
+C0099,Consumer
+C0100,Consumer
+C0101,Consumer
+C0102,Consumer
+C0103,Consumer
+C0104,Consumer
+C0105,Consumer
+C0106,Consumer
+C0107,Consumer
+C0108,Consumer
+C0109,Consumer
+C0110,Consumer
+C0111,Consumer
+C0112,Consumer
+C0113,Consumer
+C0114,Consumer
+C0115,Consumer
+C0116,Consumer
+C0117,Consumer
+C0118,Consumer
+C0119,Consumer
+C0120,Consumer
+C0121,Consumer
+C0122,Consumer
+C0123,Consumer
+C0124,Consumer
+C0125,Consumer
+C0126,Consumer
+C0127,Consumer
+C0128,Consumer
+C0129,Consumer
+C0130,Consumer
+C0131,Consumer
+C0132,Consumer
+C0133,Consumer
+C0134,Consumer
+C0135,Consumer
+C0136,Consumer
+C0137,Consumer
+C0138,Consumer
+C0139,Consumer
+C0140,Consumer
+C0141,Consumer
+C0142,Consumer
+C0143,Consumer
+C0144,Consumer
+C0145,Consumer
+C0146,Consumer
+C0147,Consumer
+C0148,Consumer
+C0149,Consumer
+C0150,Consumer
+C0151,Consumer
+C0152,Consumer
+C0153,Consumer
+C0154,Consumer
+C0155,Consumer
+C0156,Consumer
+C0157,Consumer
+C0158,Consumer
+C0159,Consumer
+C0160,Consumer
+C0161,Consumer
+C0162,Consumer
+C0163,Consumer
+C0164,Consumer
+C0165,Consumer
+C0166,Consumer
+C0167,Consumer
+C0168,Consumer
+C0169,Consumer
+C0170,Consumer
+C0171,Consumer
+C0172,Consumer
+C0173,Consumer
+C0174,Consumer
+C0175,Consumer
+C0176,Consumer
+C0177,Consumer
+C0178,Consumer
+C0179,Consumer
+C0180,Consumer
+C0181,Consumer
+C0182,Consumer
+C0183,Consumer
+C0184,Consumer
+C0185,Consumer
+C0186,Consumer
+C0187,Consumer
+C0188,Consumer
+C0189,Consumer
+C0190,Consumer
+C0191,Consumer
+C0192,Consumer
+C0193,Consumer
+C0194,Consumer
+C0195,Consumer
+C0196,Consumer
+C0197,Consumer
+C0198,Consumer
+C0199,Consumer
+C0200,Consumer
+C0201,Consumer
+C0202,Consumer
+C0203,Consumer
+C0204,Consumer
+C0205,Consumer
+C0206,Consumer
+C0207,Consumer
+C0208,Consumer
+C0209,Consumer
+C0210,Consumer
+C0211,Consumer
+C0212,Consumer
+C0213,Consumer
+C0214,Consumer
+C0215,Consumer
+C0216,Consumer
+C0217,Consumer
+C0218,Consumer
+C0219,Consumer
+C0220,Consumer
+C0221,Consumer
+C0222,Consumer
+C0223,Consumer
+C0224,Consumer
+C0225,Consumer
+C0226,Consumer
+C0227,Consumer
+C0228,Consumer
+C0229,Consumer
+C0230,Consumer
+C0231,Consumer
+C0232,Consumer
+C0233,Consumer
+C0234,Consumer
+C0235,Consumer
+C0236,Consumer
+C0237,Consumer
+C0238,Consumer
+C0239,Consumer
+C0240,Consumer
+C0241,Consumer
+C0242,Consumer
+C0243,Consumer
+C0244,Consumer
+C0245,Consumer
+C0246,Consumer
+C0247,Consumer
+C0248,Consumer
+C0249,Consumer
+C0250,Consumer
+C0251,Consumer
+C0252,Consumer
+C0253,Consumer
+C0254,Consumer
+C0255,Consumer
+C0256,Consumer
+C0257,Consumer
+C0258,Consumer
+C0259,Consumer
+C0260,Consumer
+C0261,Consumer
+C0262,Consumer
+C0263,Consumer
+C0264,Consumer
+C0265,Consumer
+C0266,Consumer
+C0267,Consumer
+C0268,Consumer
+C0269,Consumer
+C0270,Consumer
+C0271,Consumer
+C0272,Consumer
+C0273,Consumer
+C0274,Consumer
+C0275,Consumer
+C0276,Consumer
+C0277,Consumer
+C0278,Consumer
+C0279,Consumer
+C0280,Consumer
+C0281,Consumer
+C0282,Consumer
+C0283,Consumer
+C0284,Consumer
+C0285,Consumer
+C0286,Consumer
+C0287,Consumer
+C0288,Consumer
+C0289,Consumer
+C0290,Consumer
+C0291,Consumer
+C0292,Consumer
+C0293,Consumer
+C0294,Consumer
+C0295,Consumer
+C0296,Consumer
+C0297,Consumer
+C0298,Consumer
+C0299,Consumer
+C0300,Consumer
+C0301,Retail partner
+C0302,Retail partner
+C0303,Retail partner
+C0304,Retail partner
+C0305,Retail partner
+C0306,Retail partner
+C0307,Retail partner
+C0308,Retail partner
+C0309,Retail partner
+C0310,Retail partner
+C0311,Retail partner
+C0312,Retail partner
+C0313,Retail partner
+C0314,Retail partner
+C0315,Retail partner
+C0316,Retail partner
+C0317,Retail partner
+C0318,Retail partner
+C0319,Retail partner
+C0320,Retail partner
+C0321,Retail partner
+C0322,Retail partner
+C0323,Retail partner
+C0324,Retail partner
+C0325,Retail partner
+C0326,Retail partner
+C0327,Retail partner
+C0328,Retail partner
+C0329,Retail partner
+C0330,Retail partner
+C0331,Retail partner
+C0332,Retail partner
+C0333,Retail partner
+C0334,Retail partner
+C0335,Retail partner
+C0336,Retail partner
+C0337,Retail partner
+C0338,Retail partner
+C0339,Retail partner
+C0340,Retail partner
+C0341,Marketplace shopper
+C0342,Marketplace shopper
+C0343,Marketplace shopper
+C0344,Marketplace shopper
+C0345,Marketplace shopper
+C0346,Marketplace shopper
+C0347,Marketplace shopper
+C0348,Marketplace shopper
+C0349,Marketplace shopper
+C0350,Marketplace shopper
+C0351,Marketplace shopper
+C0352,Marketplace shopper
+C0353,Marketplace shopper
+C0354,Marketplace shopper
+C0355,Marketplace shopper
+C0356,Marketplace shopper
+C0357,Marketplace shopper
+C0358,Marketplace shopper
+C0359,Marketplace shopper
+C0360,Marketplace shopper
+C0361,Marketplace shopper
+C0362,Marketplace shopper
+C0363,Marketplace shopper
+C0364,Marketplace shopper
+C0365,Marketplace shopper
+C0366,Marketplace shopper
+C0367,Marketplace shopper
+C0368,Marketplace shopper
+C0369,Marketplace shopper
+C0370,Marketplace shopper
+C0371,Marketplace shopper
+C0372,Marketplace shopper
+C0373,Marketplace shopper
+C0374,Marketplace shopper
+C0375,Marketplace shopper
+C0376,Marketplace shopper
+C0377,Marketplace shopper
+C0378,Marketplace shopper
+C0379,Marketplace shopper
+C0380,Marketplace shopper
+C0381,Marketplace shopper
+C0382,Marketplace shopper
+C0383,Marketplace shopper
+C0384,Marketplace shopper
+C0385,Marketplace shopper
+C0386,Marketplace shopper
+C0387,Marketplace shopper
+C0388,Marketplace shopper
+C0389,Marketplace shopper
+C0390,Marketplace shopper
+C0391,Marketplace shopper
+C0392,Marketplace shopper
+C0393,Marketplace shopper
+C0394,Marketplace shopper
+C0395,Marketplace shopper
+C0396,Marketplace shopper
+C0397,Marketplace shopper
+C0398,Marketplace shopper
+C0399,Marketplace shopper
+C0400,Marketplace shopper
+C0401,Marketplace shopper
+C0402,Marketplace shopper
+C0403,Marketplace shopper
+C0404,Marketplace shopper
+C0405,Marketplace shopper
+C0406,Marketplace shopper
+C0407,Marketplace shopper
+C0408,Marketplace shopper
+C0409,Marketplace shopper
+C0410,Marketplace shopper
+C0411,Marketplace shopper
+C0412,Marketplace shopper
+C0413,Marketplace shopper
+C0414,Marketplace shopper
+C0415,Marketplace shopper
+C0416,Marketplace shopper
+C0417,Marketplace shopper
+C0418,Marketplace shopper
+C0419,Marketplace shopper
+C0420,Marketplace shopper
+C0421,Marketplace shopper
+C0422,Marketplace shopper
+C0423,Marketplace shopper
+C0424,Marketplace shopper
+C0425,Marketplace shopper
+C0426,Marketplace shopper
+C0427,Marketplace shopper
+C0428,Marketplace shopper
+C0429,Marketplace shopper
+C0430,Marketplace shopper
+C0431,Marketplace shopper
+C0432,Marketplace shopper
+C0433,Marketplace shopper
+C0434,Marketplace shopper
+C0435,Marketplace shopper
+C0436,Marketplace shopper
+C0437,Marketplace shopper
+C0438,Marketplace shopper
+C0439,Marketplace shopper
+C0440,Marketplace shopper
+C0441,Marketplace shopper
+C0442,Marketplace shopper
+C0443,Marketplace shopper
+C0444,Marketplace shopper
+C0445,Marketplace shopper
+C0446,Marketplace shopper
+C0447,Marketplace shopper
+C0448,Marketplace shopper
+C0449,Marketplace shopper
+C0450,Marketplace shopper
+C0451,Marketplace shopper
+C0452,Marketplace shopper
+C0453,Marketplace shopper
+C0454,Marketplace shopper
+C0455,Marketplace shopper
+C0456,Marketplace shopper
+C0457,Marketplace shopper
+C0458,Marketplace shopper
+C0459,Marketplace shopper
+C0460,Marketplace shopper

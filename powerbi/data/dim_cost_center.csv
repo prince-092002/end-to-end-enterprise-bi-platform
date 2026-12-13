@@ -1,0 +1,7 @@
+cost_center_key,cost_center_name,cost_center_type,linked_channel_key,linked_warehouse_key
+1,Online,Channel,1,
+2,Wholesale,Channel,2,
+3,Marketplace,Channel,3,
+4,East,Warehouse,,1
+5,West,Warehouse,,2
+6,Corporate,Corporate,,

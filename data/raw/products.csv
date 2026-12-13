@@ -1,0 +1,61 @@
+sku,product_name,category,unit_cost,list_price,active
+QF-K01,Linen Mixing Bowl,Kitchen,18.14,36.57,1
+QF-K02,Oak Chef Knife,Kitchen,25.6,57.54,1
+QF-K03,Slate Cutting Board,Kitchen,23.42,51.73,1
+QF-K04,Fern Dish Rack,Kitchen,6.4,13.32,1
+QF-K05,Ash Spice Jar,Kitchen,13.44,27.83,1
+QF-K06,Sage Teapot,Kitchen,14.55,33.77,1
+QF-K07,Cedar Colander,Kitchen,9.6,21.77,1
+QF-K08,Pearl Apron,Kitchen,11.68,25.46,1
+QF-K09,Linen Mixing Bowl,Kitchen,27.8,58.16,1
+QF-K10 ,Oak Chef Knife,Kitchen,10.95,25.29,1
+ QF-K11 ,Slate Cutting Board,Kitchen,15.78,36.77,1
+ QF-K12 ,Fern Dish Rack,Kitchen,23.11,49.28,1
+QF-K13 ,Ash Spice Jar,Kitchen,6.43,13.9,1
+ QF-K14 ,Sage Teapot,Kitchen,7.06,14.99,1
+qf-k15,Cedar Colander,Kitchen,17.84,40.46,1
+QF-B01,Linen Bath Towel,Bath,17.07,40.57,1
+QF-B02 ,Oak Hand Towel,Bath,8.41,18.88,1
+QF-B03,Slate Soap Dish,Bath,22.62,57.23,1
+QF-B04,Fern Shower Curtain,Bath,8.3,21.48,1
+QF-B05,Ash Bath Mat,Bath,27.76,61.68,1
+QF-B06,Sage Laundry Basket,Bath,10.06,26.44,1
+QF-B07,Cedar Tumbler,Bath,23.77,53.19,1
+QF-B08,Pearl Robe,Bath,9.88,22.91,1
+QF-B09,Linen Bath Towel,Bath,26.59,67.82,1
+QF-B10,Oak Hand Towel,Bath,26.35,63.68,1
+QF-B11,Slate Soap Dish,Bath,4.98,11.47,1
+QF-B12,Fern Shower Curtain,Bath,26.87,59.61,1
+qf-b13,Ash Bath Mat,Bath,10.92,24.73,1
+QF-B14,Sage Laundry Basket,Bath,23.05,59.88,1
+QF-B15,Cedar Tumbler,Bath,8.15,19.87,1
+QF-L01,Linen Throw Pillow,Living,57.3,111.42,1
+ QF-L02 ,Oak Floor Lamp,Living,13.41,25.73,1
+QF-L03,Slate Wall Mirror,Living,21.06,38.24,1
+QF-L04,Fern Throw Blanket,Living,63.88,115.66,1
+QF-L05,Ash Vase,Living,73.46,133.42,1
+QF-L06,Sage Picture Frame,Living,36.81,67.72,1
+QF-L07,Cedar Candle Set,Living,77.67,149.52,1
+QF-L08,Pearl Side Table,Living,17.78,34.15,1
+QF-L09 ,Linen Throw Pillow,Living,57.28,112.24,1
+QF-L10,Oak Floor Lamp,Living,42.94,77.62,1
+QF-L11,Slate Wall Mirror,Living,55.76,98.31,1
+QF-L12,Fern Throw Blanket,Living,37.85,70.63,1
+QF-L13,Ash Vase,Living,19.99,38.72,1
+QF-L14,Sage Picture Frame,Living,33.74,64.27,1
+QF-L15,Cedar Candle Set,Living,82.31,146.46,1
+QF-S01,Linen Duvet Cover,Bedroom,70.18,143.89,1
+qf-s02,Oak Pillowcase Set,Bedroom,64.06,133.44,1
+QF-S03,Slate Fitted Sheet,Bedroom,47.2,103.27,1
+QF-S04,Fern Bed Throw,Bedroom,53.25,105.91,1
+QF-S05,Ash Bedside Lamp,Bedroom,70.05,145.32,1
+QF-S06,Sage Quilt,Bedroom,82.5,174.75,1
+QF-S07,Cedar Mattress Topper,Bedroom,70.67,157.05,1
+QF-S08,Pearl Valet Stand,Bedroom,27.42,58.17,1
+QF-S09,Linen Duvet Cover,Bedroom,73.59,156.18,1
+QF-S10,Oak Pillowcase Set,Bedroom,61.34,123.79,1
+QF-S11,Slate Fitted Sheet,Bedroom,36.01,76.35,1
+QF-S12,Fern Bed Throw,Bedroom,31.24,60.18,1
+qf-s13,Ash Bedside Lamp,Bedroom,41.26,83.97,1
+QF-S14,Sage Quilt,Bedroom,41.89,87.22,0
+QF-S15,Cedar Mattress Topper,Bedroom,53.86,104.04,1

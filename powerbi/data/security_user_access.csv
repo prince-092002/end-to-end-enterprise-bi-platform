@@ -1,0 +1,9 @@
+user_upn,role,channel_key,warehouse_key
+channel.online@quillfern.example,Channel,1,
+channel.wholesale@quillfern.example,Channel,2,
+channel.marketplace@quillfern.example,Channel,3,
+warehouse.east@quillfern.example,Warehouse,,1
+warehouse.west@quillfern.example,Warehouse,,2
+finance.controller@quillfern.example,Full,,
+executive@quillfern.example,Full,,
+analyst@quillfern.example,Full,,
