@@ -1,4 +1,4 @@
-// measures.dax: every measure in business-documents/3-model-spec.md section 4. Each block is ONE measure:
+// measures.dax: every model measure listed in 04-technical-implementation/solution-architecture.md. Each block is ONE measure:
 // Modeling > New measure, paste from the name line down to the blank line (never the // lines). Home table in [brackets].
 // Names, folders and formats are as listed; the format string is the one expected_values.md uses.
 // Before the measures: Table tools > Mark as date table on dim_date, Date column = date.
@@ -94,7 +94,7 @@ Rejected Rows = COUNTROWS ( rejected_rows )
 
 
 // ===== Folder: Display
-// Display-only measures for the dark redesign: reference texts, insight sentences and colours. They are not in model-spec section 4 and no KPI uses them.
+// Display-only measures for the report: reference texts, insight sentences and colours. They are separate from the KPI measures and no KPI uses them.
 // "Latest year" is the last year in dim_date, never a typed year. Text formats: $x.xxM = FORMAT ( v, "$#,##0,,.00" ) & "M".
 // Signed glyph label formats (Format pane > Data label / Value > Display format, or Column formatting > Custom format string; not measures):
 //   Percent change:     ▲ +0.0%;▼ −0.0%;0.0%

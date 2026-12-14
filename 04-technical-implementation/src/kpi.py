@@ -1,5 +1,5 @@
 """Pandas hand calculation of every KPI and of the RLS role filters. One place, used by check.py, verify_export.py,
-export_tables.py (expected values) and the tests. Formulas follow business-documents/2-kpi-dictionary.md.
+export_tables.py (expected values) and the tests. Formulas follow 01-business-analysis/kpi-dictionary.md.
 A DAX 'blank' is NaN here."""
 import pandas as pd
 

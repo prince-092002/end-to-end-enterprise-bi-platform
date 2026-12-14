@@ -1,4 +1,4 @@
--- Star schema per business-documents/3-model-spec.md. Keys are integer surrogates; date_key is yyyymmdd.
+-- Star schema per 04-technical-implementation/solution-architecture.md. Keys are integer surrogates; date_key is yyyymmdd.
 
 CREATE TABLE dim_date AS
 WITH RECURSIVE d(dt) AS (SELECT '2024-01-01' UNION ALL SELECT date(dt, '+1 day') FROM d WHERE dt < '2025-12-31')

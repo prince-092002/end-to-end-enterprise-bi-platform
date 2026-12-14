@@ -1,4 +1,4 @@
-// rls_roles.dax: row-level security per business-documents/3-model-spec.md section 5.
+// rls_roles.dax: row-level security per 03-validation/security-validation.md.
 // Modeling > Manage roles. Create the role, pick the table, switch to the DAX editor and paste the expression.
 // security_user_access has no relationship; the filters read it directly. Test with View as (UAT-05 to UAT-10).
 

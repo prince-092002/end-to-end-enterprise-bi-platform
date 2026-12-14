@@ -1,5 +1,5 @@
 -- Staging: clean the raw_* tables (loaded as text by build_db.py, with src_row = 1-based row in the CSV).
--- Rules (business spec section 5): trim and upper-case SKUs; reject duplicates, empty channel, unknown SKU; keep returns.
+-- Rules (01-business-analysis/business-requirements.md, business rules section): trim and upper-case SKUs; reject duplicates, empty channel, unknown SKU; keep returns.
 
 CREATE TABLE stg_products AS
 SELECT upper(trim(sku)) AS sku, product_name, category, CAST(unit_cost AS REAL) AS unit_cost,

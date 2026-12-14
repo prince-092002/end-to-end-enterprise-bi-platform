@@ -3,4 +3,4 @@ CLAUDE.md
 __pycache__/
 .pytest_cache/
 *.pyc
-data/bi.db
+04-technical-implementation/data/bi.db

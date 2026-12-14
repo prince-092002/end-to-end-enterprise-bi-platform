@@ -1,4 +1,4 @@
--- KPI views (business-documents/2-kpi-dictionary.md). period = All (Jan 2024 - Dec 2025), 2024, 2025 or 2025-01 (Year 2025 + Month Jan).
+-- KPI views (01-business-analysis/kpi-dictionary.md). period = All (Jan 2024 - Dec 2025), 2024, 2025 or 2025-01 (Year 2025 + Month Jan).
 -- A ratio is NULL when its denominator is 0 (NULLIF). Revenue YoY % is NULL unless the same span one year earlier is in the data.
 
 -- py0..py1 is the same span one year earlier; NULL when it would start before the data
