@@ -1,0 +1,4 @@
+# GitHub language bar: count SQL and DAX; skip helper scripts and the .m file GitHub misreads as Wolfram.
+*.py linguist-detectable=false
+*.sql linguist-detectable=true
+*.m linguist-detectable=false
